@@ -7,73 +7,53 @@
 <base target="_top">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F1F4EC;
+    --paper:#F5F4EF;
     --paper-raised:#FFFFFF;
-    --ink:#23301F;
-    --ink-soft:#5C6B52;
-    --moss:#3F7A4C;
-    --moss-deep:#2E5C39;
+    --ink:#202B25;
+    --ink-soft:#66736A;
+    --moss:#315B46;
+    --moss-deep:#243F32;
     --clay:#C1613D;
     --sun:#C99423;
-    --line:#DCE3D1;
+    --line:#DFE4DC;
     --danger:#AE4436;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --paper:#141C15;
-      --paper-raised:#1C2620;
-      --ink:#E8ECDD;
-      --ink-soft:#A9B79C;
-      --moss:#6FB57D;
-      --moss-deep:#8FCB9B;
+      --paper:#1B1F1C;
+      --paper-raised:#242A25;
+      --ink:#ECEFE9;
+      --ink-soft:#97A398;
+      --moss:#6FA583;
+      --moss-deep:#8FC2A4;
       --clay:#E2895F;
       --sun:#E7C15A;
-      --line:#2C3A2B;
+      --line:#333E37;
       --danger:#E17462;
     }
   }
   :root[data-theme="dark"]{
-    --paper:#141C15;
-    --paper-raised:#1C2620;
-    --ink:#E8ECDD;
-    --ink-soft:#A9B79C;
-    --moss:#6FB57D;
-    --moss-deep:#8FCB9B;
+    --paper:#1B1F1C;
+    --paper-raised:#242A25;
+    --ink:#ECEFE9;
+    --ink-soft:#97A398;
+    --moss:#6FA583;
+    --moss-deep:#8FC2A4;
     --clay:#E2895F;
     --sun:#E7C15A;
-    --line:#2C3A2B;
+    --line:#333E37;
     --danger:#E17462;
   }
-  /* Color themes: accent (--moss) plus a tinted page background (--paper),
-     so switching color visibly recolors the whole page, not just accents.
-     "mahovina" is the default and needs no override since it matches the
-     base :root values. --paper-raised (card backgrounds) stays white/near-
-     black for readability; only the page background behind/between cards
-     picks up the tint. */
-  :root[data-palette="reka"]{ --moss:#2E6DA3; --moss-deep:#20506F; --paper:#EAF2F8; }
-  :root[data-palette="jesen"]{ --moss:#AA431F; --moss-deep:#7A2E15; --paper:#FBEFEA; }
-  :root[data-palette="suncokret"]{ --moss:#7A5D10; --moss-deep:#5A4409; --paper:#FBF6E6; }
-  :root[data-palette="lavanda"]{ --moss:#6B4A9E; --moss-deep:#4C3474; --paper:#F4F0FB; }
-  @media (prefers-color-scheme: dark){
-    :root[data-palette="reka"]:not([data-theme="light"]){ --moss:#6DB3DE; --moss-deep:#8FC9EC; --paper:#121A1F; --paper-raised:#16222A; }
-    :root[data-palette="jesen"]:not([data-theme="light"]){ --moss:#E2895F; --moss-deep:#EDA87C; --paper:#1C1512; --paper-raised:#241A15; }
-    :root[data-palette="suncokret"]:not([data-theme="light"]){ --moss:#D9B94E; --moss-deep:#EAD080; --paper:#1C1810; --paper-raised:#241F14; }
-    :root[data-palette="lavanda"]:not([data-theme="light"]){ --moss:#B79BE0; --moss-deep:#CBB6EB; --paper:#171420; --paper-raised:#1F1A2A; }
-  }
-  :root[data-theme="dark"][data-palette="reka"]{ --moss:#6DB3DE; --moss-deep:#8FC9EC; --paper:#121A1F; --paper-raised:#16222A; }
-  :root[data-theme="dark"][data-palette="jesen"]{ --moss:#E2895F; --moss-deep:#EDA87C; --paper:#1C1512; --paper-raised:#241A15; }
-  :root[data-theme="dark"][data-palette="suncokret"]{ --moss:#D9B94E; --moss-deep:#EAD080; --paper:#1C1810; --paper-raised:#241F14; }
-  :root[data-theme="dark"][data-palette="lavanda"]{ --moss:#B79BE0; --moss-deep:#CBB6EB; --paper:#171420; --paper-raised:#1F1A2A; }
   *{box-sizing:border-box;}
   html{-webkit-text-size-adjust:100%;}
   body{
     margin:0;
     background:var(--paper);
     color:var(--ink);
-    font-family:'Karla',ui-sans-serif,system-ui,sans-serif;
+    font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;
     line-height:1.45;
     -webkit-font-smoothing:antialiased;
   }
@@ -86,12 +66,12 @@
     color:var(--ink-soft);font-weight:700;margin:0 0 .5rem;
   }
   h1{
-    font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;font-weight:700;
     font-size:clamp(1.9rem,4vw,2.55rem);margin:0 0 1.5rem;
     letter-spacing:-0.01em;text-wrap:balance;
   }
   h2{
-    font-family:'Fraunces',Georgia,serif;font-weight:600;
+    font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;font-weight:700;
     font-size:1.2rem;margin:0;
   }
   .banner-readonly{
@@ -173,7 +153,7 @@
   .row-actions{display:flex;align-items:center;justify-content:flex-end;gap:.15rem;white-space:nowrap;}
   .add-form{
     display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem;padding-top:1.2rem;
-    border-top:1px dashed var(--line);align-items:flex-end;
+    border-top:1px solid var(--line);align-items:flex-end;
   }
   .field{display:flex;flex-direction:column;gap:.3rem;flex:1 1 130px;min-width:110px;}
   .field.narrow{flex:0 1 150px;}
@@ -267,43 +247,27 @@
   .home-sub{margin:0 0 1.6rem;max-width:62ch;}
   .loading-note{font-size:.85rem;color:var(--ink-soft);padding:2rem 0;text-align:center;}
   footer.foot{margin-top:2.2rem;font-size:.76rem;color:var(--ink-soft);text-align:center;}
-  .palette-picker{
-    position:fixed;right:14px;top:14px;
-    display:flex;flex-direction:row;gap:.55rem;z-index:80;
-    background:var(--paper-raised);border:1px solid var(--line);
-    border-radius:999px;padding:.5rem .6rem;box-shadow:0 8px 24px rgba(0,0,0,.14);
-  }
-  .palette-dot{
-    width:28px;height:28px;border-radius:50%;border:2px solid transparent;
-    cursor:pointer;padding:0;display:block;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);
-  }
-  .palette-dot[aria-pressed="true"]{border-color:var(--ink);}
-  .palette-dot:hover{filter:brightness(1.08);}
-  .palette-dot:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-  @media (max-width:560px){
-    .palette-picker{right:8px;top:8px;padding:.4rem .5rem;gap:.4rem;}
-    .palette-dot{width:22px;height:22px;}
-  }
   .home-hero{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:.5rem;}
-  .home-hero-art img{width:100%;height:auto;max-height:240px;object-fit:cover;display:block;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.14);}
+  .home-hero-art img{width:100%;height:auto;max-height:240px;object-fit:cover;display:block;border-radius:12px;border:1px solid var(--line);}
   .home-hero-main{width:100%;display:flex;flex-direction:column;gap:1.25rem;}
   .home-hero-main .hero{text-align:left;}
   .home-hero-main .home-sub{margin-left:0;max-width:62ch;}
   .home-hero-main .card{text-align:left;}
   @media (min-width:761px){
-    .home-hero{position:relative;display:block;min-height:480px;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14);background-image:url("image.png");background-size:cover;background-position:center;}
+    .home-hero{position:relative;display:block;min-height:480px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background-image:url("image.png");background-size:cover;background-position:center;}
     .home-hero-art{display:none;}
-    .home-hero-main{position:relative;z-index:2;margin-left:auto;width:min(420px,46%);min-height:100%;padding:2.25rem 2rem;background:var(--paper-raised);box-shadow:-10px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:1.5rem;}
+    .home-hero-main{position:relative;z-index:2;margin-left:auto;width:min(420px,46%);min-height:100%;padding:2.25rem 2rem;background:var(--paper-raised);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1.5rem;}
     .home-hero-main .card{background:transparent;border:none;padding:0;margin-top:0;}
-    .home-hero-main .card + .card{border-top:1px dashed var(--line);padding-top:1.5rem;}
+    .home-hero-main .card + .card{border-top:1px solid var(--line);padding-top:1.5rem;}
   }
+  .kv-lock-icon{display:inline-block;vertical-align:-2px;margin-right:.3rem;}
+  .kv-secondary-link{background:none;border:none;color:var(--moss-deep);font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;padding:.3rem 0;text-decoration:underline;text-underline-offset:2px;}
+  .kv-secondary-link:hover{color:var(--ink);}
 </style>
 </head>
 <body>
 <div id="root"><p class="loading-note">Učitavanje…</p></div>
 <div id="toast" class="toast" aria-live="polite"></div>
-<div id="palette-picker" class="palette-picker" role="group" aria-label="Izaberi boju teme"></div>
 <!-- Supabase client library, then your own project's URL/key (config.js — edit that one file, never this one). -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -318,14 +282,6 @@
 
   var LS_PINS_KEY = 'kasica-vrtic-pins-v1';
   var LS_COLLAPSE_KEY = 'kasica-vrtic-collapsed-v1';
-  var LS_PALETTE_KEY = 'kasica-vrtic-palette-v1';
-  var PALETTES = [
-    { key: 'mahovina', name: 'Mahovina', color: '#3F7A4C' },
-    { key: 'reka', name: 'Reka', color: '#2E6DA3' },
-    { key: 'jesen', name: 'Jesen', color: '#AA431F' },
-    { key: 'suncokret', name: 'Suncokret', color: '#7A5D10' },
-    { key: 'lavanda', name: 'Lavanda', color: '#6B4A9E' }
-  ];
 
   var groupsList = null;      // [{id,name,hasPin}]
   var currentGroupId = null;
@@ -341,6 +297,13 @@
   var isAdmin = false;
   var showAdminForm = false;
   var adminError = false;
+  var showCreateForm = false;
+
+  function lockIcon(locked) {
+    return locked ?
+      '<svg class="kv-lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>' :
+      '<svg class="kv-lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.2-2.4"></path></svg>';
+  }
 
   var viewingReceiptId = null;
   var pendingConfirm = null;
@@ -587,35 +550,6 @@
     try { localStorage.setItem(LS_COLLAPSE_KEY, JSON.stringify(collapsedMap)); } catch (e) { /* ignore */ }
   }
 
-  // ------------------------------------------------------------- color theme
-
-  function loadPalette() {
-    var saved = 'mahovina';
-    try {
-      var s = localStorage.getItem(LS_PALETTE_KEY);
-      if (s && PALETTES.some(function (p) { return p.key === s; })) saved = s;
-    } catch (e) { /* ignore */ }
-    document.documentElement.setAttribute('data-palette', saved);
-    return saved;
-  }
-
-  function applyPalette(key) {
-    document.documentElement.setAttribute('data-palette', key);
-    try { localStorage.setItem(LS_PALETTE_KEY, key); } catch (e) { /* ignore */ }
-    renderPalettePicker();
-  }
-
-  function renderPalettePicker() {
-    var el = document.getElementById('palette-picker');
-    if (!el) return;
-    var active = document.documentElement.getAttribute('data-palette') || 'mahovina';
-    el.innerHTML = PALETTES.map(function (p) {
-      return '<button type="button" class="palette-dot" data-palette-key="' + p.key + '" ' +
-        'style="background:' + p.color + '" title="' + p.name + '" aria-label="' + p.name + '" ' +
-        'aria-pressed="' + (p.key === active ? 'true' : 'false') + '"></button>';
-    }).join('');
-  }
-
   function isCollapsed(groupId, key) { return !!(collapsedMap[groupId] && collapsedMap[groupId][key]); }
   function toggleSection(groupId, key) {
     if (!collapsedMap[groupId]) collapsedMap[groupId] = {};
@@ -756,7 +690,7 @@
     }
     var groups = groupsList.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'sr'); });
     var options = groups.map(function (g) {
-      return '<option value="' + escapeHtml(g.id) + '">' + escapeHtml(g.name) + (g.hasPin ? ' 🔒' : '') + '</option>';
+      return '<option value="' + escapeHtml(g.id) + '">' + escapeHtml(g.name) + (g.hasPin ? ' (zaštićeno)' : '') + '</option>';
     }).join('');
     return '<div class="wrap">' +
       '<div class="home-hero">' +
@@ -765,11 +699,11 @@
       '<header class="hero">' +
       '<p class="eyebrow">Kasica za vrtić</p>' +
       '<div class="group-meta">' +
-      '<button type="button" class="link-btn" data-action="toggle-admin-form">' + (isAdmin ? '🔓 Admin' : '🔐 Admin') + '</button>' +
+      '<button type="button" class="link-btn" data-action="toggle-admin-form">' + lockIcon(isAdmin) + (isAdmin ? 'Admin' : 'Admin') + '</button>' +
       (isAdmin ? '<button type="button" class="link-btn" data-action="exit-admin">Isključi admin</button>' : '') +
       '</div>' +
-      '<h1>Izaberi grupu</h1>' +
-      '<p class="card-hint home-sub">Svaka grupa ima svoju kasicu — svoje donacije, troškove, planove i neplanirane troškove. Izaberi svoju grupu ili napravi novu ispod.</p>' +
+      '<h1>Dobro došli.</h1>' +
+      '<p class="card-hint home-sub">Izaberite grupu za pristup zajedničkoj kasici.</p>' +
       '</header>' +
       (showAdminForm && !isAdmin ? (
         '<section class="card">' +
@@ -784,34 +718,37 @@
       ) : '') +
       (isAdmin ? (
         '<section class="card">' +
-        '<div class="card-head"><h2>Admin: upravljanje grupama</h2><span class="count-badge">' + groups.length + '</span></div>' +
+        '<div class="card-head"><h2>Admin: upravljanje grupama</h2></div>' +
         '<p class="card-hint">Brisanje grupe trajno uklanja i sve njene donacije, troškove, planove i neplanirane troškove. Ovo se ne može poništiti.</p>' +
         (groups.length ? groups.map(function (g) {
           return '<div class="admin-group-row">' +
-            '<span class="admin-group-name">' + escapeHtml(g.name) + (g.hasPin ? ' 🔒' : '') + '</span>' +
+            '<span class="admin-group-name">' + (g.hasPin ? lockIcon(true) : '') + escapeHtml(g.name) + '</span>' +
             '<button type="button" class="event-del-btn" data-action="admin-del-group" data-id="' + escapeHtml(g.id) + '" data-name="' + escapeHtml(g.name) + '"' + (busy ? ' disabled' : '') + '>Obriši grupu</button>' +
             '</div>';
         }).join('') : '<p class="card-hint">Nema nijedne grupe.</p>') +
         '</section>'
       ) : '') +
       '<section class="card">' +
-      '<div class="card-head"><h2>Grupe</h2><span class="count-badge">' + groups.length + '</span></div>' +
       (groups.length ? (
         '<form class="add-form" data-form="open-group">' +
-        '<div class="field"><label for="g-select">Grupa</label><select id="g-select" name="groupId">' + options + '</select></div>' +
+        '<div class="field"><label for="g-select">Vaša grupa</label><select id="g-select" name="groupId">' + options + '</select></div>' +
         '<button type="submit">Otvori grupu</button>' +
         '</form>'
       ) : '<p class="card-hint">Još nema nijedne grupe — napravi prvu ispod.</p>') +
+      (showCreateForm ? '' : '<p style="margin-top:1.1rem"><button type="button" class="kv-secondary-link" data-action="toggle-create-form">Vaša grupa još nije registrovana? Napravi novu grupu</button></p>') +
       '</section>' +
-      '<section class="card">' +
-      '<div class="card-head"><h2>Napravi novu grupu</h2></div>' +
-      '<p class="card-hint">PIN je opcion. Ako ga postaviš, podaci te grupe se ne mogu ni videti ni menjati bez njega — proveru radi server, ne samo stranica.</p>' +
-      '<form class="add-form" data-form="create-group">' +
-      '<div class="field"><label for="ng-name">Naziv grupe</label><input id="ng-name" name="name" type="text" required maxlength="60" placeholder="npr. Grupa Leptirići"></div>' +
-      '<div class="field narrow"><label for="ng-pin">PIN (opciono)</label><input id="ng-pin" name="pin" type="text" maxlength="12" placeholder="npr. 2026"></div>' +
-      '<button type="submit"' + (busy ? ' disabled' : '') + '>Napravi grupu</button>' +
-      '</form>' +
-      '</section>' +
+      (showCreateForm ? (
+        '<section class="card">' +
+        '<div class="card-head"><h2>Napravi novu grupu</h2></div>' +
+        '<p class="card-hint">PIN je opcion. Ako ga postaviš, podaci te grupe se ne mogu ni videti ni menjati bez njega — proveru radi server, ne samo stranica.</p>' +
+        '<form class="add-form" data-form="create-group">' +
+        '<div class="field"><label for="ng-name">Naziv grupe</label><input id="ng-name" name="name" type="text" required maxlength="60" placeholder="npr. Grupa Leptirići"></div>' +
+        '<div class="field narrow"><label for="ng-pin">PIN (opciono)</label><input id="ng-pin" name="pin" type="text" maxlength="12" placeholder="npr. 2026"></div>' +
+        '<button type="submit"' + (busy ? ' disabled' : '') + '>Napravi grupu</button>' +
+        '<button type="button" class="confirm-btn confirm-btn-no" data-action="toggle-create-form">Otkaži</button>' +
+        '</form>' +
+        '</section>'
+      ) : '') +
       '</div>' +
       '</div>' +
       '<footer class="foot">Kasica za vrtić — deljeni budžet i evidencija troškova po grupama.</footer>' +
@@ -1084,6 +1021,7 @@
     }
     if (action === 'toggle-pin-manage') { managingPin = !managingPin; render(); return; }
     if (action === 'toggle-admin-form') { showAdminForm = !showAdminForm; adminError = false; render(); return; }
+    if (action === 'toggle-create-form') { showCreateForm = !showCreateForm; render(); return; }
     if (action === 'exit-admin') { isAdmin = false; showAdminForm = false; render(); return; }
     if (action === 'admin-del-group') {
       var delGroupId = id;
@@ -1320,13 +1258,6 @@
   }
 
   function init() {
-    loadPalette();
-    renderPalettePicker();
-    document.getElementById('palette-picker').addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('[data-palette-key]') : null;
-      if (!btn) return;
-      applyPalette(btn.dataset.paletteKey);
-    });
     loadPins();
     loadCollapsed();
     currentGroupId = hashGroupId();
