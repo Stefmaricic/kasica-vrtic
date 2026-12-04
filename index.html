@@ -255,6 +255,9 @@
   .copy-box{max-width:440px;}
   .copy-textarea{width:100%;min-height:160px;margin:0 0 1rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.78rem;resize:vertical;}
   .group-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;}
+  .admin-group-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--line);}
+  .admin-group-row:last-child{border-bottom:none;}
+  .admin-group-name{font-weight:600;}
   .link-btn{
     background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:8px;
     padding:.4rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;
@@ -333,6 +336,11 @@
   var groupNeedsPin = false; // only true after a CONFIRMED wrong_pin response — never during loading
   var managingPin = false;
   var busy = false;
+
+  var ADMIN_PASSWORD = '1611993761020';
+  var isAdmin = false;
+  var showAdminForm = false;
+  var adminError = false;
 
   var viewingReceiptId = null;
   var pendingConfirm = null;
@@ -517,7 +525,8 @@
     realizePlanned: { fn: 'realize_planned', params: ['p_group_id', 'p_pin', 'p_id'] },
     addTicket: { fn: 'add_ticket', params: ['p_group_id', 'p_pin', 'p_event', 'p_name', 'p_amount', 'p_date', 'p_comment'] },
     deleteTicket: { fn: 'delete_ticket', params: ['p_group_id', 'p_pin', 'p_id'] },
-    deleteEventGroup: { fn: 'delete_event_group', params: ['p_group_id', 'p_pin', 'p_event'] }
+    deleteEventGroup: { fn: 'delete_event_group', params: ['p_group_id', 'p_pin', 'p_event'] },
+    adminDeleteGroup: { fn: 'admin_delete_group', params: ['p_group_id', 'p_admin_password'] }
   };
 
   function gsRun(fnName) {
@@ -755,9 +764,36 @@
       '<div class="home-hero-main">' +
       '<header class="hero">' +
       '<p class="eyebrow">Kasica za vrtić</p>' +
+      '<div class="group-meta">' +
+      '<button type="button" class="link-btn" data-action="toggle-admin-form">' + (isAdmin ? '🔓 Admin' : '🔐 Admin') + '</button>' +
+      (isAdmin ? '<button type="button" class="link-btn" data-action="exit-admin">Isključi admin</button>' : '') +
+      '</div>' +
       '<h1>Izaberi grupu</h1>' +
       '<p class="card-hint home-sub">Svaka grupa ima svoju kasicu — svoje donacije, troškove, planove i neplanirane troškove. Izaberi svoju grupu ili napravi novu ispod.</p>' +
       '</header>' +
+      (showAdminForm && !isAdmin ? (
+        '<section class="card">' +
+        '<div class="card-head"><h2>Admin prijava</h2></div>' +
+        (adminError ? '<div class="banner-readonly">Pogrešna lozinka. Pokušaj ponovo.</div>' : '') +
+        '<form class="add-form" data-form="admin-login">' +
+        '<div class="field narrow"><label for="admin-pw">Lozinka</label><input id="admin-pw" name="password" type="password" autocomplete="off" required></div>' +
+        '<button type="submit">Uđi</button>' +
+        '<button type="button" class="confirm-btn confirm-btn-no" data-action="toggle-admin-form">Otkaži</button>' +
+        '</form>' +
+        '</section>'
+      ) : '') +
+      (isAdmin ? (
+        '<section class="card">' +
+        '<div class="card-head"><h2>Admin: upravljanje grupama</h2><span class="count-badge">' + groups.length + '</span></div>' +
+        '<p class="card-hint">Brisanje grupe trajno uklanja i sve njene donacije, troškove, planove i neplanirane troškove. Ovo se ne može poništiti.</p>' +
+        (groups.length ? groups.map(function (g) {
+          return '<div class="admin-group-row">' +
+            '<span class="admin-group-name">' + escapeHtml(g.name) + (g.hasPin ? ' 🔒' : '') + '</span>' +
+            '<button type="button" class="event-del-btn" data-action="admin-del-group" data-id="' + escapeHtml(g.id) + '" data-name="' + escapeHtml(g.name) + '"' + (busy ? ' disabled' : '') + '>Obriši grupu</button>' +
+            '</div>';
+        }).join('') : '<p class="card-hint">Nema nijedne grupe.</p>') +
+        '</section>'
+      ) : '') +
       '<section class="card">' +
       '<div class="card-head"><h2>Grupe</h2><span class="count-badge">' + groups.length + '</span></div>' +
       (groups.length ? (
@@ -989,7 +1025,7 @@
   function render() {
     var root = document.getElementById('root');
     if (!root) return;
-    var body, modals = '';
+    var body;
     if (!currentGroupId) {
       body = renderHome();
     } else if (!currentGroup && groupNeedsPin) {
@@ -998,8 +1034,8 @@
       body = '<div class="wrap"><p class="loading-note">Učitavanje…</p></div>';
     } else {
       body = renderGroupPage(currentGroup);
-      modals = copyModalText ? renderCopyModal() : (pendingConfirm ? renderConfirmModal() : (viewingReceiptId ? renderModal(currentGroup) : ''));
     }
+    var modals = copyModalText ? renderCopyModal() : (pendingConfirm ? renderConfirmModal() : (viewingReceiptId && currentGroup ? renderModal(currentGroup) : ''));
     root.innerHTML = body + modals;
     if (copyModalText) {
       var ta = document.querySelector('.copy-textarea');
@@ -1047,6 +1083,27 @@
       return;
     }
     if (action === 'toggle-pin-manage') { managingPin = !managingPin; render(); return; }
+    if (action === 'toggle-admin-form') { showAdminForm = !showAdminForm; adminError = false; render(); return; }
+    if (action === 'exit-admin') { isAdmin = false; showAdminForm = false; render(); return; }
+    if (action === 'admin-del-group') {
+      var delGroupId = id;
+      var delGroupName = actionEl.dataset.name;
+      askConfirm('Obrisati grupu „' + delGroupName + '“ i sve njene podatke (donacije, troškove, planove, neplanirane troškove)? Ovo se ne može poništiti.', 'Obriši grupu', function () {
+        busy = true; render();
+        gsRun('adminDeleteGroup', delGroupId, ADMIN_PASSWORD).then(function (res) {
+          busy = false;
+          if (res && res.ok) {
+            showToast('Grupa je obrisana.');
+            groupsList = null;
+            loadGroupsList();
+          } else {
+            showToast('Brisanje nije uspelo.', 'err');
+            render();
+          }
+        }, onServerError);
+      });
+      return;
+    }
     if (action === 'toggle-section') {
       if (currentGroup) toggleSection(currentGroup.id, actionEl.dataset.section);
       return;
@@ -1123,6 +1180,20 @@
     if (kind === 'open-group') {
       var gid = String(fd.get('groupId') || '');
       if (gid) goToGroup(gid);
+      return;
+    }
+
+    if (kind === 'admin-login') {
+      var enteredAdminPw = String(fd.get('password') || '').trim();
+      if (enteredAdminPw === ADMIN_PASSWORD) {
+        isAdmin = true;
+        showAdminForm = false;
+        adminError = false;
+        form.reset();
+      } else {
+        adminError = true;
+      }
+      render();
       return;
     }
 
