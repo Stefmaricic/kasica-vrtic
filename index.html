@@ -247,14 +247,23 @@
   .home-sub{margin:0 0 1.6rem;max-width:62ch;}
   .loading-note{font-size:.85rem;color:var(--ink-soft);padding:2rem 0;text-align:center;}
   footer.foot{margin-top:2.2rem;font-size:.76rem;color:var(--ink-soft);text-align:center;}
-  .home-hero{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:.5rem;}
+  .home-top{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:.5rem;}
+  .home-hero{display:flex;flex-direction:column;gap:1.25rem;}
   .home-hero-art img{width:100%;height:auto;max-height:240px;object-fit:cover;display:block;border-radius:12px;border:1px solid var(--line);}
   .home-hero-main{width:100%;display:flex;flex-direction:column;gap:1.25rem;}
   .home-hero-main .hero{text-align:left;}
   .home-hero-main .home-sub{margin-left:0;max-width:62ch;}
   .home-hero-main .card{text-align:left;}
+  .home-news{background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.6rem;}
+  .home-news h2{margin-bottom:.2rem;}
+  .home-news-sub{font-size:.8rem;color:var(--ink-soft);margin:0 0 1.1rem;}
+  .home-news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;}
+  .home-news-list li{font-size:.88rem;}
+  .news-date{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:700;margin-bottom:.15rem;}
   @media (min-width:761px){
-    .home-hero{position:relative;display:block;min-height:480px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background-image:url("image.png");background-size:cover;background-position:center;}
+    .home-top{flex-direction:row;align-items:flex-start;gap:1.75rem;}
+    .home-news{order:1;flex:0 0 268px;width:268px;}
+    .home-hero{order:2;flex:1 1 auto;min-width:0;position:relative;display:block;min-height:480px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background-image:url("image.png");background-size:cover;background-position:center;}
     .home-hero-art{display:none;}
     .home-hero-main{position:relative;z-index:2;margin-left:auto;width:min(420px,46%);min-height:100%;padding:2.25rem 2rem;background:var(--paper-raised);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1.5rem;}
     .home-hero-main .card{background:transparent;border:none;padding:0;margin-top:0;}
@@ -693,6 +702,7 @@
       return '<option value="' + escapeHtml(g.id) + '">' + escapeHtml(g.name) + (g.hasPin ? ' (zaštićeno)' : '') + '</option>';
     }).join('');
     return '<div class="wrap">' +
+      '<div class="home-top">' +
       '<div class="home-hero">' +
       '<div class="home-hero-art"><img src="image.png" alt="Kasica za vrtić" loading="lazy"></div>' +
       '<div class="home-hero-main">' +
@@ -750,6 +760,18 @@
         '</section>'
       ) : '') +
       '</div>' +
+      '</div>' +
+      '<aside class="home-news">' +
+      '<h2>Новости</h2>' +
+      '<p class="home-news-sub">Шта смо недавно унапредили на сајту.</p>' +
+      '<ul class="home-news-list">' +
+      '<li><span class="news-date">4. децембар 2026.</span>Освежен изглед почетне странице — мирнији дизајн, без палете боја.</li>' +
+      '<li><span class="news-date">4. децембар 2026.</span>Додата администраторска пријава за брисање група.</li>' +
+      '<li><span class="news-date">23. новембар 2026.</span>Донације се сада групишу по месецима ради лакшег прегледа.</li>' +
+      '<li><span class="news-date">22. новембар 2026.</span>Додата слика на почетну страницу и избор теме боје.</li>' +
+      '<li><span class="news-date">Почетак</span>Покренута апликација „Касица за вртић“.</li>' +
+      '</ul>' +
+      '</aside>' +
       '</div>' +
       '<footer class="foot">Kasica za vrtić — deljeni budžet i evidencija troškova po grupama.</footer>' +
       '</div>';
