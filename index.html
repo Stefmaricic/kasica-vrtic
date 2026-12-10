@@ -237,6 +237,7 @@
   .group-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;}
   .admin-group-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--line);}
   .admin-group-row:last-child{border-bottom:none;}
+.admin-group-actions{display:flex;gap:.5rem;flex-wrap:wrap;}
   .admin-group-name{font-weight:600;}
   .link-btn{
     background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:8px;
@@ -498,7 +499,8 @@
     addTicket: { fn: 'add_ticket', params: ['p_group_id', 'p_pin', 'p_event', 'p_name', 'p_amount', 'p_date', 'p_comment'] },
     deleteTicket: { fn: 'delete_ticket', params: ['p_group_id', 'p_pin', 'p_id'] },
     deleteEventGroup: { fn: 'delete_event_group', params: ['p_group_id', 'p_pin', 'p_event'] },
-    adminDeleteGroup: { fn: 'admin_delete_group', params: ['p_group_id', 'p_admin_password'] }
+    adminDeleteGroup: { fn: 'admin_delete_group', params: ['p_group_id', 'p_admin_password'] },
+    adminGetGroupPin: { fn: 'admin_get_group_pin', params: ['p_group_id', 'p_admin_password'] }
   };
 
   function gsRun(fnName) {
@@ -733,7 +735,10 @@
         (groups.length ? groups.map(function (g) {
           return '<div class="admin-group-row">' +
             '<span class="admin-group-name">' + (g.hasPin ? lockIcon(true) : '') + escapeHtml(g.name) + '</span>' +
+            '<span class="admin-group-actions">' +
+            '<button type="button" class="link-btn" data-action="admin-open-group" data-id="' + escapeHtml(g.id) + '"' + (busy ? ' disabled' : '') + '>Otvori grupu</button>' +
             '<button type="button" class="event-del-btn" data-action="admin-del-group" data-id="' + escapeHtml(g.id) + '" data-name="' + escapeHtml(g.name) + '"' + (busy ? ' disabled' : '') + '>Obriši grupu</button>' +
+            '</span>' +
             '</div>';
         }).join('') : '<p class="card-hint">Nema nijedne grupe.</p>') +
         '</section>'
@@ -1045,6 +1050,21 @@
     if (action === 'toggle-admin-form') { showAdminForm = !showAdminForm; adminError = false; render(); return; }
     if (action === 'toggle-create-form') { showCreateForm = !showCreateForm; render(); return; }
     if (action === 'exit-admin') { isAdmin = false; showAdminForm = false; render(); return; }
+    if (action === 'admin-open-group') {
+      var openGroupId = id;
+      busy = true; render();
+      gsRun('adminGetGroupPin', openGroupId, ADMIN_PASSWORD).then(function (res) {
+        busy = false;
+        if (res && res.ok) {
+          pinsMap[openGroupId] = res.pin || '';
+          goToGroup(openGroupId);
+        } else {
+          showToast('Nešto nije uspelo. Pokušaj ponovo.', 'err');
+          render();
+        }
+      }, onServerError);
+      return;
+    }
     if (action === 'admin-del-group') {
       var delGroupId = id;
       var delGroupName = actionEl.dataset.name;
